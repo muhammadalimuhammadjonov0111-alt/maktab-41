@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="uz">
-<head>
-    <meta charset="UTF-8">
-     <link rel="icon" type="image/png" href="./Gemini_Generated_Image_42zj0a42zj0a42zj.jpeg" />
+    <head>
+        <meta charset="UTF-8">
+        <link rel="icon" type="image/png" href="./Gemini_Generated_Image_42zj0a42zj0a42zj.jpeg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sportf-41 — Sport maktablari uchun CRM tizimi</title>
+    <title>Sportf-41 — Sport to'garaklari va o'quvchilar tizimi</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,8 +13,27 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+    <!-- LOADING (PRELOADER) EKRANI -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="loader-logo-ring">
+                <div class="loader-ring-spin"></div>
+                <div class="loader-badge">S41</div>
+            </div>
+            <h2 class="loader-brand">sportf-41</h2>
+            <p class="loader-subtitle">Sport to'garaklari bazasi yuklanmoqda...</p>
+            <div class="loader-progress-track">
+                <div class="loader-progress-bar" id="loaderProgressBar"></div>
+            </div>
+            <span class="loader-percent" id="loaderPercent">0%</span>
+        </div>
+    </div>
+
+    <!-- MOBIL MENYU ORQA FONI -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
     <div class="app-container">
-        <!-- CHAP SIDEBAR -->
+        <!-- CHAP MENYU -->
         <aside class="sidebar" id="sidebar">
             <div class="sidebar-header">
                 <div class="logo-wrapper">
@@ -31,146 +50,94 @@
                     <i class="ph ph-house"></i>
                     <span class="nav-label">Bosh sahifa</span>
                 </a>
-                <a href="#" class="nav-item" data-page="leads">
-                    <i class="ph ph-funnel"></i>
-                    <span class="nav-label">Mijozlar va bitimlar</span>
-                    <i class="ph ph-caret-right nav-arrow"></i>
+                <a href="#" class="nav-item" data-page="clubs">
+                    <i class="ph ph-soccer-ball"></i>
+                    <span class="nav-label">6 xil to'garak</span>
+                </a>
+                <a href="#" class="nav-item" data-page="students">
+                    <i class="ph ph-student"></i>
+                    <span class="nav-label">Bolalar (O'quvchilar)</span>
                 </a>
                 <a href="#" class="nav-item" data-page="schedule">
                     <i class="ph ph-calendar-blank"></i>
                     <span class="nav-label">Dars jadvali</span>
-                    <i class="ph ph-caret-right nav-arrow"></i>
                 </a>
-                <a href="#" class="nav-item" data-page="students">
-                    <i class="ph ph-student"></i>
-                    <span class="nav-label">O'quvchilar</span>
-                </a>
-                <a href="#" class="nav-item" data-page="groups">
-                    <i class="ph ph-users-three"></i>
-                    <span class="nav-label">Guruhlar</span>
-                </a>
-                <a href="#" class="nav-item" data-page="staff">
-                    <i class="ph ph-user-gear"></i>
-                    <span class="nav-label">Xodimlar</span>
+                <a href="#" class="nav-item" data-page="coaches">
+                    <i class="ph ph-whistle"></i>
+                    <span class="nav-label">Murabbiylar</span>
                 </a>
                 <a href="#" class="nav-item" data-page="venues">
                     <i class="ph ph-map-pin-area"></i>
-                    <span class="nav-label">Maydonchalar</span>
+                    <span class="nav-label">Sport zallari</span>
                 </a>
-                <a href="#" class="nav-item" data-page="subscriptions">
-                    <i class="ph ph-ticket"></i>
-                    <span class="nav-label">Abonementlar</span>
+                <a href="#" class="nav-item" data-page="attendance">
+                    <i class="ph ph-check-square"></i>
+                    <span class="nav-label">Davomat</span>
                 </a>
-                <a href="#" class="nav-item" data-page="discounts">
-                    <i class="ph ph-percent"></i>
-                    <span class="nav-label">Imtiyozlar</span>
-                </a>
-                <a href="#" class="nav-item" data-page="finances">
-                    <i class="ph ph-wallet"></i>
-                    <span class="nav-label">Moliya</span>
-                </a>
-                <a href="#" class="nav-item" data-page="analytics">
-                    <i class="ph ph-chart-line-up"></i>
-                    <span class="nav-label">Analitika</span>
-                </a>
-                <a href="#" class="nav-item" data-page="reports">
-                    <i class="ph ph-file-text"></i>
-                    <span class="nav-label">Hisobotlar</span>
-                </a>
-                <a href="#" class="nav-item" data-page="notifications">
-                    <i class="ph ph-bell"></i>
-                    <span class="nav-label">Bildirishnomalar</span>
-                    <span class="nav-badge" id="sidebarNotifBadge">23</span>
-                </a>
-                <a href="#" class="nav-item" data-page="help">
-                    <i class="ph ph-question"></i>
-                    <span class="nav-label">Yordam</span>
-                </a>
-                <a href="#" class="nav-item" data-page="support">
-                    <i class="ph ph-chat-circle-dots"></i>
-                    <span class="nav-label">Qo'llab-quvvatlash chati</span>
+                <a href="#" class="nav-item" data-page="tournaments">
+                    <i class="ph ph-trophy"></i>
+                    <span class="nav-label">Sinflararo o'yinlar</span>
                 </a>
             </nav>
 
             <div class="sidebar-footer">
-                <div class="org-switcher-box">
-                    <label class="org-label">Tashkilotni almashtirish</label>
-                    <div class="org-select-wrapper">
-                        <i class="ph ph-buildings"></i>
-                        <select id="orgSelector" class="org-select">
-                            <option value="chempion">FK «Chempion»</option>
-                            <option value="olimp">Sport maktabi «Olimp-41»</option>
-                            <option value="yunior">Akademiya «Yunior Pro»</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="user-profile-box" id="userProfileBtn">
-                    <img src="https://ui-avatars.com/api/?name=Sardor+Aliyev&background=4f46e5&color=fff&bold=true" alt="Admin" class="user-avatar">
+                <div class="user-profile-box">
+                    <img src="https://ui-avatars.com/api/?name=Sardor+Aliyev&background=4f46e5&color=fff&bold=true" alt="Murabbiy" class="user-avatar">
                     <div class="user-info">
                         <div class="user-name">Sardor Aliyev</div>
-                        <div class="user-role">Administrator</div>
+                        <div class="user-role">Sport koordinatori</div>
                     </div>
-                    <i class="ph ph-caret-down"></i>
                 </div>
             </div>
         </aside>
 
-        <!-- ASOSIY KONTENT QISMI -->
+        <!-- ASOSIY QISM -->
         <main class="main-content">
-            <!-- YUQORI HEADER -->
             <header class="topbar">
                 <div class="topbar-left">
-                    <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menyu">
                         <i class="ph ph-list"></i>
                     </button>
                     <h1 class="page-title" id="pageTitle">Bosh sahifa</h1>
                 </div>
 
                 <div class="topbar-right">
-                    <button class="balance-pill" id="topBalanceBtn" title="Balansni to'ldirish">
-                        <span id="topBalanceValue">-400 000 so'm</span>
-                    </button>
-
-                    <button class="icon-btn notif-btn" data-page-jump="notifications" title="Bildirishnomalar">
-                        <i class="ph ph-bell"></i>
-                        <span class="dot"></span>
+                    <button class="icon-btn" id="themeToggleBtn" title="Kunduzgi / Kechqurungi rejim">
+                        <i class="ph ph-sun" id="themeIcon"></i>
                     </button>
 
                     <div class="date-filter-box">
                         <i class="ph ph-calendar"></i>
                         <select id="dateRangeSelect">
-                            <option value="may">01 — 31 may 2026</option>
-                            <option value="apr">01 — 30 aprel 2026</option>
-                            <option value="jun">01 — 30 iyun 2026</option>
+                            <option value="may">01 — 31 may</option>
+                            <option value="apr">01 — 30 aprel</option>
+                            <option value="jun">01 — 30 iyun</option>
                         </select>
                     </div>
 
-                    <div class="topbar-avatar" data-page-jump="staff" title="Profil sozlamalari">
-                        <img src="https://ui-avatars.com/api/?name=Sardor+Aliyev&background=0ea5e9&color=fff&bold=true" alt="Profil">
-                    </div>
+                    <button class="btn-primary" onclick="openAddChildModal()">
+                        <i class="ph ph-user-plus"></i>
+                        <span>Bola qo'shish</span>
+                    </button>
                 </div>
             </header>
 
-            <!-- DINAMIK SAHIFALAR KONTEYNERI -->
-            <div class="content-area" id="appView">
-                <!-- Sahifalar JS orqali dinamik yuklanadi -->
-            </div>
+            <div class="content-area" id="appView"></div>
         </main>
     </div>
 
-    <!-- UNIVERSAL MODAL OYNA -->
+    <!-- MODAL OYNA -->
     <div class="modal-backdrop" id="modalBackdrop">
         <div class="modal-card">
             <div class="modal-header">
-                <h3 id="modalTitle">Modal sarlavha</h3>
+                <h3 id="modalTitle">Oyna</h3>
                 <button class="modal-close" id="closeModalBtn"><i class="ph ph-x"></i></button>
             </div>
             <div class="modal-body" id="modalBody"></div>
         </div>
     </div>
 
-    <!-- TOAST BILDIRISHNOMA -->
+    <!-- TOAST XABAR -->
     <div class="toast-container" id="toastContainer"></div>
 
     <script src="js/data.js"></script>
