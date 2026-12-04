@@ -703,4 +703,4 @@ function initThemeToggle() {
     }
 }
 
-document.addEventListener("DOMContentLoaded", initThemeToggle);
+document.addEventListener("DOMContentLoaded", initThemeToggle);z
